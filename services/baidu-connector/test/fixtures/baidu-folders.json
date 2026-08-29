@@ -1,0 +1,36 @@
+{
+  "pages": [
+    {
+      "parentId": "root",
+      "cursor": null,
+      "items": [
+        {
+          "id": "folder-film",
+          "name": "Film",
+          "path": "/Film",
+          "webUrl": "https://pan.baidu.com/disk/main#/index?path=%2FFilm"
+        },
+        {
+          "id": "folder-scans",
+          "name": "Scans",
+          "path": "/Scans",
+          "webUrl": null
+        }
+      ],
+      "nextCursor": "page-2"
+    },
+    {
+      "parentId": "root",
+      "cursor": "page-2",
+      "items": [
+        {
+          "id": "folder-archive",
+          "name": "Archive",
+          "path": "/Archive",
+          "webUrl": "https://pan.baidu.com/disk/main#/index?path=%2FArchive"
+        }
+      ],
+      "nextCursor": null
+    }
+  ]
+}

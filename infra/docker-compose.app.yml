@@ -1,0 +1,58 @@
+services:
+  baidu-connector:
+    image: frame-index-baidu-connector:local
+    build:
+      context: ..
+      dockerfile: services/baidu-connector/Dockerfile
+    restart: unless-stopped
+    environment:
+      NODE_ENV: production
+      HOST: 0.0.0.0
+      PORT: 8787
+      DATABASE_URL: ${DATABASE_URL:?DATABASE_URL is required}
+      SUPABASE_URL: ${SUPABASE_INTERNAL_URL:?SUPABASE_INTERNAL_URL is required}
+      SUPABASE_SERVICE_ROLE_KEY: ${SUPABASE_SERVICE_ROLE_KEY:?SUPABASE_SERVICE_ROLE_KEY is required}
+      CREDENTIAL_ENCRYPTION_KEY: ${CREDENTIAL_ENCRYPTION_KEY:-}
+      CREDENTIAL_ACTIVE_KEY_VERSION: ${CREDENTIAL_ACTIVE_KEY_VERSION:-}
+      CREDENTIAL_ENCRYPTION_KEYS: ${CREDENTIAL_ENCRYPTION_KEYS:-}
+      FRAME_INDEX_PUBLIC_URL: ${FRAME_INDEX_PUBLIC_URL:?FRAME_INDEX_PUBLIC_URL is required}
+      BAIDU_REDIRECT_URI: ${BAIDU_REDIRECT_URI:?BAIDU_REDIRECT_URI is required}
+      BAIDU_PROVIDER_MODE: ${BAIDU_PROVIDER_MODE:-http}
+      BAIDU_AUTHORIZE_URL: ${BAIDU_AUTHORIZE_URL:?BAIDU_AUTHORIZE_URL is required}
+      BAIDU_TOKEN_URL: ${BAIDU_TOKEN_URL:?BAIDU_TOKEN_URL is required}
+      BAIDU_FILE_API_URL: ${BAIDU_FILE_API_URL:?BAIDU_FILE_API_URL is required}
+      BAIDU_MULTIMEDIA_API_URL: ${BAIDU_MULTIMEDIA_API_URL:?BAIDU_MULTIMEDIA_API_URL is required}
+      BAIDU_CLIENT_ID: ${BAIDU_CLIENT_ID:?BAIDU_CLIENT_ID is required}
+      BAIDU_CLIENT_SECRET: ${BAIDU_CLIENT_SECRET:?BAIDU_CLIENT_SECRET is required}
+      BAIDU_REQUEST_TIMEOUT_MS: ${BAIDU_REQUEST_TIMEOUT_MS:-10000}
+      MAX_SOURCE_BYTES: ${MAX_SOURCE_BYTES:-1073741824}
+      PREVIEW_CONVERSION_TIMEOUT_MS: ${PREVIEW_CONVERSION_TIMEOUT_MS:-300000}
+      RAW_DECODER_BIN: ${RAW_DECODER_BIN:-dcraw_emu}
+    expose:
+      - "8787"
+    tmpfs:
+      - /tmp:size=${BAIDU_TEMP_VOLUME_SIZE:-2147483648},mode=1770,uid=1000,gid=1000,noexec,nosuid,nodev
+    networks:
+      - supabase
+
+  frame-index:
+    build:
+      context: ..
+      args:
+        VITE_SUPABASE_URL: ${VITE_SUPABASE_URL:-}
+        VITE_SUPABASE_ANON_KEY: ${VITE_SUPABASE_ANON_KEY:-}
+    restart: unless-stopped
+    depends_on:
+      - baidu-connector
+    environment:
+      FRAME_INDEX_HOST: ${FRAME_INDEX_HOST:-localhost}
+    ports:
+      - "${FRAME_INDEX_HTTP_PORT:-80}:80"
+      - "${FRAME_INDEX_HTTPS_PORT:-443}:443"
+    networks:
+      - supabase
+
+networks:
+  supabase:
+    external: true
+    name: ${SUPABASE_NETWORK:-supabase_default}

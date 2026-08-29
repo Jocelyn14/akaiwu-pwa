@@ -1,0 +1,28 @@
+{
+  "name": "@frame-index/baidu-connector",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node --env-file=../../.env --watch --import tsx src/server.ts",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "build": "tsup --config tsup.config.ts",
+    "test:production-runtime": "pnpm build && node scripts/smoke-production-runtime.mjs",
+    "start": "node dist/server.js"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.57.4",
+    "fastify": "^5.6.0",
+    "pg": "^8.16.0",
+    "sharp": "^0.34.0"
+  },
+  "devDependencies": {
+    "@frame-index/baidu-contracts": "workspace:*",
+    "@types/node": "^24.3.1",
+    "@types/pg": "^8.15.0",
+    "tsup": "^8.5.0",
+    "tsx": "^4.20.0",
+    "typescript": "~5.9.2",
+    "vitest": "^3.2.4"
+  }
+}

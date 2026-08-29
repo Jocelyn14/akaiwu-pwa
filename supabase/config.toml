@@ -1,0 +1,10 @@
+project_id = "frame-index"
+
+[auth]
+enable_signup = false
+site_url = "http://localhost:4173"
+additional_redirect_urls = ["http://localhost:5173"]
+jwt_expiry = 3600
+
+[storage]
+file_size_limit = "8MiB"

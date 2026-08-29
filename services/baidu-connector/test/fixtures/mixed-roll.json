@@ -1,0 +1,84 @@
+{
+  "files": [
+    {
+      "id": "jpeg-001",
+      "name": "001.jpg",
+      "path": "/Film/001.jpg",
+      "mimeType": "image/jpeg",
+      "sizeBytes": 1200,
+      "modifiedAt": "2026-08-25T10:00:00.000Z",
+      "revision": "jpeg-001-v1",
+      "webUrl": "https://pan.baidu.com/file/jpeg-001"
+    },
+    {
+      "id": "raw-001",
+      "name": "001.dng",
+      "path": "/Film/RAW/001.dng",
+      "mimeType": "image/x-adobe-dng",
+      "sizeBytes": 24000,
+      "modifiedAt": "2026-08-25T10:01:00.000Z",
+      "revision": "raw-001-v1",
+      "webUrl": null
+    },
+    {
+      "id": "jpeg-002",
+      "name": "002.jpg",
+      "path": "/Film/002.jpg",
+      "mimeType": "image/jpeg",
+      "sizeBytes": 1300,
+      "modifiedAt": "2026-08-25T10:02:00.000Z",
+      "revision": "jpeg-002-v1",
+      "webUrl": null
+    }
+  ],
+  "pages": [
+    {
+      "folderPath": "/Film",
+      "cursor": null,
+      "items": [
+        {
+          "id": "jpeg-001",
+          "name": "001.jpg",
+          "path": "/Film/001.jpg",
+          "mimeType": "image/jpeg",
+          "sizeBytes": 1200,
+          "modifiedAt": "2026-08-25T10:00:00.000Z",
+          "revision": "jpeg-001-v1",
+          "webUrl": "https://pan.baidu.com/file/jpeg-001"
+        },
+        {
+          "id": "jpeg-002",
+          "name": "002.jpg",
+          "path": "/Film/002.jpg",
+          "mimeType": "image/jpeg",
+          "sizeBytes": 1300,
+          "modifiedAt": "2026-08-25T10:02:00.000Z",
+          "revision": "jpeg-002-v1",
+          "webUrl": null
+        }
+      ],
+      "folders": [
+        { "id": "folder-film-raw", "name": "RAW", "path": "/Film/RAW", "webUrl": null }
+      ],
+      "nextCursor": null
+    },
+    {
+      "folderPath": "/Film/RAW",
+      "cursor": null,
+      "items": [
+        {
+          "id": "raw-001",
+          "name": "001.dng",
+          "path": "/Film/RAW/001.dng",
+          "mimeType": "image/x-adobe-dng",
+          "sizeBytes": 24000,
+          "modifiedAt": "2026-08-25T10:01:00.000Z",
+          "revision": "raw-001-v1",
+          "webUrl": null
+        }
+      ],
+      "folders": [],
+      "nextCursor": null
+    }
+  ]
+}

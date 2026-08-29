@@ -1,0 +1,22 @@
+{$FRAME_INDEX_HOST:localhost} {
+  root * /srv
+  encode zstd gzip
+
+  header {
+    X-Content-Type-Options nosniff
+    Referrer-Policy strict-origin-when-cross-origin
+    Permissions-Policy "camera=(), microphone=(), geolocation=()"
+  }
+
+  @immutable path /assets/*
+  header @immutable Cache-Control "public, max-age=31536000, immutable"
+
+  handle /api/* {
+    reverse_proxy baidu-connector:8787
+  }
+
+  handle {
+    try_files {path} /index.html
+    file_server
+  }
+}
